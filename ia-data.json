@@ -11,7 +11,7 @@
         "sessions": 1699,
         "users": 1341,
         "purchases": 26,
-        "revenue": 6169.27
+        "revenue": 6169.2699999999995
       },
       "202606": {
         "sessions": 1907,
@@ -158,7 +158,7 @@
       "sessions": 1732,
       "users": 1360,
       "purchases": 27,
-      "revenue": 6304.27
+      "revenue": 6304.2699999999995
     },
     "202606": {
       "sessions": 1932,
@@ -191,5 +191,5 @@
     "purchases": 225,
     "revenue": 52576.25
   },
-  "updated": "2026-09-29"
+  "updated": "2026-12-17"
 }
