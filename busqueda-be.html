@@ -411,10 +411,8 @@ fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(fu
             to:l.getFullYear()+'-'+pad(l.getMonth()+1)+'-'+pad(l.getDate())};
   }
   function presetRange(preset) {
-    var today=new Date().toISOString().slice(0,10);
-    // Excluir hoy y ayer (GA4 con retraso de 2 días)
-    var safeTo=addDays(today,-2);
-    if(safeTo>MAX_DATE) safeTo=MAX_DATE;
+    // Usar MAX_DATE como referencia (evita que el reloj del navegador difiera de los datos)
+    var safeTo=MAX_DATE;
     if(preset==='last_7_days')  return {from:addDays(safeTo,-6),  to:safeTo};
     if(preset==='last_15_days') return {from:addDays(safeTo,-14), to:safeTo};
     if(preset==='last_30_days') return {from:addDays(safeTo,-29), to:safeTo};
@@ -430,7 +428,7 @@ fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(fu
     var pFrom=addDays(pTo,-days);
     return {from:pFrom,to:pTo};
   }
-  function todayISO() { return new Date().toISOString().slice(0,10); }
+  function todayISO() { return MAX_DATE; }
 
   // ── Aggregation ───────────────────────────────────────────────────────
   function aggregate(from, to) {
