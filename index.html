@@ -785,6 +785,7 @@ var OBJ_ORDER = ['Conversión','Alcance','Interacción','Tráfico','Búsqueda','
 
 // Índice de adgroups Google/TikTok: {fecha: {tipo: {gen, dest}}}
 // rows: [date(YYYYMMDD), _, campaign_name, _, _, dest_slug, spend, ...]
+var _REGALO_RE = /regalo|regala|regalar/;
 function buildAdsByDate(rows) {
   var by = {};
   (rows||[]).forEach(function(r) {
@@ -792,7 +793,8 @@ function buildAdsByDate(rows) {
     var tipo = getCampaignType(r[2]);
     var dest = r[5];
     var spend = parseFloat(r[6]) || 0;
-    var isGen = (!dest || dest === 'sin-etiquetar' || dest === 'generic');
+    var agn = (r[4]||'').toLowerCase();
+    var isGen = (!dest || dest === 'sin-etiquetar' || dest === 'generic' || _REGALO_RE.test(agn));
     if (!by[date]) by[date] = {};
     if (!by[date][tipo]) by[date][tipo] = {gen: 0, dest: 0};
     if (isGen) by[date][tipo].gen += spend;
@@ -827,7 +829,8 @@ function buildAdsByDateDest(rows) {
     var tipo = getCampaignType(r[2]);
     var dest = r[5];
     var spend = parseFloat(r[6]) || 0;
-    if (!dest || dest === 'sin-etiquetar' || dest === 'generic') return;
+    var agn = (r[4]||'').toLowerCase();
+    if (!dest || dest === 'sin-etiquetar' || dest === 'generic' || _REGALO_RE.test(agn)) return;
     if (!by[date]) by[date] = {};
     if (!by[date][dest]) by[date][dest] = {};
     by[date][dest][tipo] = (by[date][dest][tipo] || 0) + spend;
@@ -2654,6 +2657,8 @@ function buildConvByDest(from, to) {
         var cn = r[2] || '';
         if ((/marca/i.test(cn) && !/no[_ ]marca/i.test(cn)) || /kampaoh/i.test(cn)) return;
         var d = r[5]; if (!d || d==='sin-etiquetar' || d==='genérica' || d==='generic') return;
+        // Excluir campañas de regalo que heredan erróneamente el slug "gala"
+        var agn = (r[4]||'').toLowerCase(); if (/regalo|regala|regalar/.test(agn)) return;
         if (!g[d]) g[d] = {spend:0, clk:0, conv:0, val:0};
         g[d].spend += r[6]||0; g[d].clk += r[8]||0;
         g[d].conv  += r[11]||0; g[d].val += r[12]||0;
