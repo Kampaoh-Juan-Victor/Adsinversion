@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>(function(){if(sessionStorage.getItem('kp')==='1')return;function _kpShow(){var o=document.createElement('div');o.id='kp-lock';o.style.cssText='position:fixed;inset:0;background:#0a0a0f;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif';o.innerHTML='<div style="text-align:center"><div style="font-size:24px;font-weight:900;color:#fff;letter-spacing:-.5px;margin-bottom:6px">Kampaoh<\/div><div style="font-size:12px;color:#6870a0;margin-bottom:28px;letter-spacing:.06em;text-transform:uppercase">Dashboard &middot; Acceso privado<\/div><input id="kpi" type="password" placeholder="Código de acceso" style="width:200px;padding:12px 16px;border:2px solid #2a2d42;border-radius:10px;background:#1a1d2e;color:#fff;font-size:18px;text-align:center;outline:none;letter-spacing:.2em" autocomplete="current-password" \/><br><div id="kpe" style="height:18px;margin-top:8px;font-size:11px;color:#dc2626"><\/div><button id="kpb" style="margin-top:4px;padding:11px 36px;background:#ca8a04;border:none;border-radius:9px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;width:200px">Entrar<\/button><\/div>';document.body.prepend(o);function go(){if(document.getElementById('kpi').value==='1806'){sessionStorage.setItem('kp','1');document.getElementById('kp-lock').remove();}else{document.getElementById('kpi').style.borderColor='#dc2626';document.getElementById('kpe').textContent='Código incorrecto';}}document.getElementById('kpb').onclick=go;document.getElementById('kpi').addEventListener('keydown',function(e){if(e.key==='Enter')go();document.getElementById('kpi').style.borderColor='#2a2d42';document.getElementById('kpe').textContent='';});document.getElementById('kpi').focus();}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',_kpShow);}else{_kpShow();}})()</script>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3e;
+  --text: #e8eaf0;
+  --muted: #7b7f9e;
+  --gold: #f59e0b;
+  --gold2: #fbbf24;
+  --corona: #fde68a;
+  --shadow: #ca8a04;
+  --accent: #6366f1;
+  --danger: #ef4444;
+  --green: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; }
+
+/* Eclipse hero header */
+.eclipse-header {
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1200 50%, #0a0a0f 100%);
+  border-bottom: 1px solid rgba(245,158,11,0.3);
+  padding: 20px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative; overflow: hidden;
+}
+.eclipse-header::before {
+  content: '';
+  position: absolute; top: -40px; right: 60px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(253,230,138,0.15) 0%, rgba(245,158,11,0.08) 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.eclipse-title { display: flex; align-items: center; gap: 14px; }
+.eclipse-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 65% 35%, #fde68a 0%, #f59e0b 35%, #92400e 70%, #1c0a00 100%);
+  box-shadow: 0 0 20px rgba(245,158,11,0.5), 0 0 40px rgba(245,158,11,0.2);
+  flex-shrink: 0;
+}
+.eclipse-title h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+.eclipse-title h1 span { color: var(--gold); }
+.eclipse-title p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.eclipse-meta { text-align: right; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.eclipse-meta strong { color: var(--gold); }
+.eclipse-countdown { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); border-radius: 8px; padding: 8px 14px; text-align: center; }
+.eclipse-countdown .days { font-size: 24px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+.eclipse-countdown .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+
+nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 32px; display: flex; gap: 0; overflow-x: auto; }
+.nav-link { padding: 10px 16px; font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+.nav-link.active { color: var(--gold); border-bottom-color: var(--gold); }
+.nav-link:hover { color: var(--text); }
+
+/* Window selector */
+.window-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 32px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.win-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-right: 4px; }
+.win-btn { padding: 5px 13px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; transition: all .15s; }
+.win-btn:hover { border-color: var(--gold); color: var(--gold); }
+.win-btn.active { background: rgba(245,158,11,0.15); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+.win-info { margin-left: auto; font-size: 11px; color: var(--muted); }
+
+main { padding: 24px 32px 40px; max-width: 1440px; margin: 0 auto; }
+
+/* KPI row */
+.kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 24px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; border-top: 3px solid var(--gold); }
+.kpi .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 7px; }
+.kpi .kpi-val { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.kpi .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.kpi.kpi-green .kpi-val { color: var(--green); }
+.kpi.kpi-green { border-top-color: var(--green); }
+.kpi.kpi-purple .kpi-val { color: #a78bfa; }
+.kpi.kpi-purple { border-top-color: #a78bfa; }
+.kpi.kpi-blue .kpi-val { color: #60a5fa; }
+.kpi.kpi-blue { border-top-color: #60a5fa; }
+
+/* Alert banner */
+.alert-banner { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); border-radius: 10px; padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px; }
+.alert-banner .ab-icon { font-size: 20px; flex-shrink: 0; }
+.alert-banner .ab-text { font-size: 13px; line-height: 1.55; }
+.alert-banner .ab-text strong { color: var(--gold); }
+
+/* Grid layout */
+.grid-2 { display: grid; grid-template-columns: 1fr 360px; gap: 20px; margin-bottom: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.card h3 { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 16px; }
+
+/* Destination ranking */
+.dest-rank-item { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.dest-rank-item:last-child { border-bottom: none; }
+.dr-rank { font-size: 11px; color: var(--muted); width: 18px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.dr-name { flex: 1; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr-bar-bg { width: 80px; background: var(--surface2); border-radius: 3px; height: 6px; flex-shrink: 0; }
+.dr-bar { height: 100%; border-radius: 3px; background: var(--gold); }
+.dr-count { font-size: 12px; color: var(--gold2); font-weight: 700; width: 44px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.dr-pct { font-size: 11px; color: var(--muted); width: 36px; text-align: right; flex-shrink: 0; }
+
+/* Day grid */
+.day-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; }
+.day-cell { border-radius: 8px; padding: 8px 4px; text-align: center; border: 1px solid var(--border); transition: all .2s; }
+.day-cell.eclipse-day { border-color: rgba(245,158,11,0.5); }
+.day-cell .dc-dow { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+.day-cell .dc-date { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.day-cell .dc-count { font-size: 13px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.day-cell .dc-bar { height: 3px; border-radius: 2px; margin-top: 5px; background: var(--border); overflow: hidden; }
+.day-cell .dc-bar-fill { height: 100%; border-radius: 2px; background: var(--gold); }
+
+/* Search trend chart */
+#trendChart { max-height: 200px; }
+
+/* Opportunity table */
+.opp-table { width: 100%; border-collapse: collapse; }
+.opp-table th { padding: 8px 12px; text-align: right; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; background: var(--surface2); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.opp-table th:first-child { text-align: left; }
+.opp-table td { padding: 7px 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 12px; font-variant-numeric: tabular-nums; }
+.opp-table td:first-child { text-align: left; font-weight: 600; }
+.opp-table tr:last-child td { border-bottom: none; }
+.opp-table tr:hover td { background: rgba(255,255,255,0.025); }
+.badge-high { display:inline-block; background:rgba(16,185,129,0.15); color:#34d399; padding:1px 7px; border-radius:8px; font-size:10px; font-weight:700; }
+.badge-mid  { display:inline-block; background:rgba(245,158,11,0.15); color:#fbbf24; padding:1px 7px; border-radius:8px; font-size:10px; font-weight:700; }
+.badge-low  { display:inline-block; background:rgba(107,114,128,0.15); color:#9ca3af; padding:1px 7px; border-radius:8px; font-size:10px; font-weight:700; }
+
+/* Dataset toggle */
+.dataset-bar { background: var(--surface2); border-bottom: 1px solid var(--border); padding: 7px 32px; display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+.dataset-bar .ds-btn { padding: 3px 10px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+.dataset-bar .ds-btn.active { background: rgba(245,158,11,0.12); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+
+.empty-state { padding: 40px; text-align: center; color: var(--muted); font-size: 13px; }
+
+footer { text-align: center; padding: 20px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--border); margin-top: 28px; }
+
+@media (max-width: 900px) {
+  .kpi-row { grid-template-columns: repeat(2,1fr); }
+  .grid-2  { grid-template-columns: 1fr; }
+  .grid-3  { grid-template-columns: 1fr; }
+  main { padding: 16px; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="eclipse-header">
+  <div class="eclipse-title">
+    <div class="eclipse-icon"></div>
+    <div>
+      <h1>Kampaoh &middot; <span>Eclipse 2027</span></h1>
+      <p>Demanda de reservas para el eclipse solar total &middot; 2 agosto 2027</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="eclipse-meta">
+      Banda de totalidad: <strong>España · Portugal · N. África</strong><br>
+      Duración máxima: <strong>~6 min 23 s</strong><br>
+      Actualizado: <strong id="updated">—</strong>
+    </div>
+    <div class="eclipse-countdown">
+      <div class="days" id="countdown-days">—</div>
+      <div class="label">días restantes</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html" class="nav-link">Inversión Publicitaria</a>
+  <a href="ga4.html" class="nav-link">Propiedades Vistas · GA4</a>
+  <a href="busqueda-be.html" class="nav-link">Búsqueda BE</a>
+  <a href="gsc.html" class="nav-link">GSC</a>
+  <a href="funnel.html" class="nav-link">Funnel</a>
+  <a href="atribucion.html" class="nav-link">Atribución</a>
+  <a href="eclipse-2027.html" class="nav-link active">Búsquedas Eclipse</a>
+</nav>
+
+<div class="window-bar">
+  <span class="win-label">Ventana de búsqueda</span>
+  <button class="win-btn" id="win-core" onclick="setWindow('core')">Núcleo vie–lun (30 jul – 2 ago)</button>
+  <button class="win-btn active" id="win-wide" onclick="setWindow('wide')">Ampliado (28 jul – 5 ago)</button>
+  <button class="win-btn" id="win-week" onclick="setWindow('week')">Semana eclipse (28 jul – 8 ago)</button>
+  <span class="win-info" id="win-info"></span>
+</div>
+
+<div class="dataset-bar">
+  <span>Dataset:</span>
+  <button class="ds-btn active" id="ds-filtered" onclick="setDataset('filtered')">🎯 Intención real</button>
+  <button class="ds-btn" id="ds-all" onclick="setDataset('all')">🌐 Todo el tráfico</button>
+  <span id="ds-note" style="margin-left:4px"></span>
+</div>
+
+<main>
+
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-label">Búsquedas para el eclipse</div>
+    <div class="kpi-val" id="kpi-total">—</div>
+    <div class="kpi-sub" id="kpi-total-sub"></div>
+  </div>
+  <div class="kpi kpi-purple">
+    <div class="kpi-label">Destinos solicitados</div>
+    <div class="kpi-val" id="kpi-dests">—</div>
+    <div class="kpi-sub">destinos distintos</div>
+  </div>
+  <div class="kpi kpi-green">
+    <div class="kpi-label">Combinaciones únicas</div>
+    <div class="kpi-val" id="kpi-combos">—</div>
+    <div class="kpi-sub">destino + fechas + ocupantes</div>
+  </div>
+  <div class="kpi kpi-blue">
+    <div class="kpi-label">Con mascota</div>
+    <div class="kpi-val" id="kpi-pet">—</div>
+    <div class="kpi-sub" id="kpi-pet-sub"></div>
+  </div>
+</div>
+
+<div id="alert-banner" class="alert-banner" style="display:none">
+  <span class="ab-icon">🌑</span>
+  <div class="ab-text" id="alert-text"></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Demanda por destino</h3>
+    <div id="dest-ranking"></div>
+  </div>
+  <div class="card">
+    <h3>Días del eclipse más buscados (check-in)</h3>
+    <div class="day-grid" id="day-grid"></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Evolución de búsquedas anticipadas</h3>
+    <canvas id="trendChart"></canvas>
+    <div id="trend-note" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center"></div>
+  </div>
+  <div class="card">
+    <h3>Perfil del viajero eclipse</h3>
+    <div id="profile-content"></div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <h3>Ranking de oportunidades por destino</h3>
+  <div style="overflow-x:auto">
+    <table class="opp-table">
+      <thead>
+        <tr>
+          <th style="text-align:left">Destino</th>
+          <th>Búsquedas</th>
+          <th>% del total</th>
+          <th>Días más buscados</th>
+          <th>Media noches</th>
+          <th>Adultos</th>
+          <th>🐾 Mascota</th>
+          <th>Prioridad</th>
+        </tr>
+      </thead>
+      <tbody id="opp-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+<footer>Kampaoh &middot; Eclipse Solar Total 2 agosto 2027 &middot; Datos búsqueda booking.kampaoh.com</footer>
+
+<script>
+var ECLIPSE_DATE = '2027-08-02';
+var WINDOWS = {
+  core: { from: '2027-07-30', to: '2027-08-02' },
+  wide: { from: '2027-07-28', to: '2027-08-05' },
+  week: { from: '2027-07-28', to: '2027-08-08' },
+};
+var DAYS_ES = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+var MONTHS_ES = ['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+var currentWindow = 'wide';
+var currentDataset = 'filtered';
+var ROWS = [];
+var MAX_DATE = '';
+var trendChart = null;
+
+// ── Countdown ──────────────────────────────────────────────────────────
+(function(){
+  var eclDate = new Date('2027-08-02T10:00:00Z');
+  var diff = Math.ceil((eclDate - Date.now()) / 86400000);
+  document.getElementById('countdown-days').textContent = diff > 0 ? diff.toLocaleString('es-ES') : '¡HOY!';
+})();
+
+// ── Helpers ────────────────────────────────────────────────────────────
+function n(v) { return (v||0).toLocaleString('es-ES'); }
+function pct(a,b) { return b>0 ? (a/b*100).toFixed(1)+'%' : '—'; }
+function nights(ci,co) {
+  var d1=new Date(ci+'T00:00:00'), d2=new Date(co+'T00:00:00');
+  var n=Math.round((d2-d1)/86400000); return n>0?n:null;
+}
+function dow(iso) {
+  var d=new Date(iso+'T12:00:00Z'); return DAYS_ES[d.getUTCDay()];
+}
+function intToIso(d) { var s=String(d); return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8); }
+function addDays(iso,n) { var d=new Date(iso+'T00:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+function weekLabel(iso) {
+  var d=new Date(iso+'T00:00:00'); var mon=new Date(d); mon.setDate(d.getDate()-((d.getDay()+6)%7));
+  var p=mon.toISOString().slice(0,10).split('-'); return p[2]+' '+MONTHS_ES[parseInt(p[1])];
+}
+
+// ── Filter & aggregate ─────────────────────────────────────────────────
+function getEclipseRows() {
+  var w = WINDOWS[currentWindow];
+  return ROWS.filter(function(r) {
+    var ci = r.length >= 10 ? r[3] : r[2];
+    return ci >= w.from && ci <= w.to;
+  });
+}
+
+function aggregate(rows) {
+  var map = {};
+  rows.forEach(function(r) {
+    var v2 = r.length >= 10;
+    var tp = v2 ? r[1] : 'zona';
+    var li = v2 ? 2 : 1;
+    if (r[li] && r[li].startsWith('KKampaoh')) return;
+    var key = tp+'|'+r[li]+'|'+r[li+1]+'|'+r[li+2]+'|'+r[li+3]+'|'+r[li+4]+'|'+r[li+5]+'|'+r[li+6];
+    if (!map[key]) map[key] = { type:tp, label:r[li], checkin:r[li+1], checkout:r[li+2],
+      adults:r[li+3], children:r[li+4], babies:r[li+5], fpa:r[li+6], count:0,
+      date: v2 ? r[0] : r[0] };
+    map[key].count += v2 ? r[9] : r[8];
+  });
+  return Object.values(map);
+}
+
+// ── Render ─────────────────────────────────────────────────────────────
+function render() {
+  var eclRows = getEclipseRows();
+  var agg = aggregate(eclRows);
+
+  // KPIs
+  var total=0, petCnt=0; var dests=new Set();
+  agg.forEach(function(r){ total+=r.count; if(r.fpa===1) petCnt+=r.count; dests.add(r.label); });
+  document.getElementById('kpi-total').textContent = n(total);
+  document.getElementById('kpi-total-sub').textContent = WINDOWS[currentWindow].from+' — '+WINDOWS[currentWindow].to;
+  document.getElementById('kpi-dests').textContent = n(dests.size);
+  document.getElementById('kpi-combos').textContent = n(agg.length);
+  document.getElementById('kpi-pet').textContent = pct(petCnt, total);
+  document.getElementById('kpi-pet-sub').textContent = n(petCnt)+' búsquedas con mascota';
+
+  // Alert
+  var ab = document.getElementById('alert-banner');
+  if (total === 0) {
+    ab.style.display = 'flex';
+    document.getElementById('alert-text').innerHTML =
+      '<strong>Sin búsquedas para el eclipse en los últimos 90 días de datos.</strong> ' +
+      'Las reservas anticipadas para agosto 2027 aumentarán desde principios de 2027. ' +
+      'Los datos actuales llegan hasta '+MAX_DATE+'.';
+  } else {
+    ab.style.display = 'none';
+  }
+
+  renderDestRanking(agg, total);
+  renderDayGrid(agg);
+  renderTrend(eclRows);
+  renderProfile(agg, total);
+  renderOppTable(agg, total);
+}
+
+function renderDestRanking(agg, total) {
+  var byDest = {};
+  agg.forEach(function(r){ byDest[r.label] = (byDest[r.label]||0) + r.count; });
+  var sorted = Object.entries(byDest).sort(function(a,b){return b[1]-a[1];});
+  var maxV = sorted.length > 0 ? sorted[0][1] : 1;
+  var html = '';
+  if (!sorted.length) { html = '<div class="empty-state">Sin datos para este período</div>'; }
+  sorted.slice(0,20).forEach(function(d, i) {
+    var bw = Math.round(d[1]/maxV*100);
+    var p  = total > 0 ? (d[1]/total*100).toFixed(1) : '0';
+    html += '<div class="dest-rank-item">'+
+      '<span class="dr-rank">'+(i+1)+'</span>'+
+      '<span class="dr-name" title="'+d[0]+'">'+d[0]+'</span>'+
+      '<div class="dr-bar-bg"><div class="dr-bar" style="width:'+bw+'%"></div></div>'+
+      '<span class="dr-count">'+n(d[1])+'</span>'+
+      '<span class="dr-pct">'+p+'%</span>'+
+      '</div>';
+  });
+  document.getElementById('dest-ranking').innerHTML = html;
+}
+
+function renderDayGrid(agg) {
+  var w = WINDOWS[currentWindow];
+  // Build all days in window
+  var days = []; var d = w.from;
+  while (d <= w.to) { days.push(d); d = addDays(d, 1); }
+
+  // Count by check-in date
+  var dayMap = {};
+  agg.forEach(function(r){ dayMap[r.checkin] = (dayMap[r.checkin]||0) + r.count; });
+  var maxV = Math.max.apply(null, days.map(function(dd){ return dayMap[dd]||0; }).concat([1]));
+
+  var html = '';
+  days.forEach(function(dd) {
+    var cnt = dayMap[dd] || 0;
+    var bw  = Math.round(cnt/maxV*100);
+    var isEcl = dd === ECLIPSE_DATE;
+    var opacity = cnt > 0 ? Math.max(0.1, cnt/maxV) : 0;
+    html += '<div class="day-cell'+(isEcl?' eclipse-day':'')+'" style="background:rgba(245,158,11,'+opacity.toFixed(2)+')">'+
+      '<div class="dc-dow">'+dow(dd)+'</div>'+
+      '<div class="dc-date" style="color:'+(isEcl?'var(--gold)':'var(--text)')+'">'+
+        (isEcl?'🌑 ':'')+dd.slice(8)+' '+MONTHS_ES[parseInt(dd.slice(5,7))]+
+      '</div>'+
+      '<div class="dc-count">'+(cnt?n(cnt):'—')+'</div>'+
+      '<div class="dc-bar"><div class="dc-bar-fill" style="width:'+bw+'%"></div></div>'+
+      '</div>';
+  });
+  document.getElementById('day-grid').innerHTML = html;
+}
+
+function renderTrend(eclRows) {
+  // Agrupar búsquedas por semana de cuando se hizo la búsqueda
+  var weekMap = {};
+  eclRows.forEach(function(r) {
+    var searchDate = intToIso(r[0]);
+    var wl = weekLabel(searchDate);
+    var cnt = r.length >= 10 ? r[9] : r[8];
+    weekMap[wl] = (weekMap[wl]||0) + cnt;
+  });
+  var weeks = Object.keys(weekMap).sort();
+  var vals  = weeks.map(function(w){ return weekMap[w]; });
+
+  if (trendChart) { trendChart.destroy(); trendChart = null; }
+  var ctx = document.getElementById('trendChart').getContext('2d');
+  if (!weeks.length) {
+    document.getElementById('trend-note').textContent = 'Sin datos de tendencia todavía';
+    return;
+  }
+  trendChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: weeks,
+      datasets: [{
+        label: 'Búsquedas eclipse por semana',
+        data: vals,
+        backgroundColor: 'rgba(245,158,11,0.6)',
+        borderColor: '#f59e0b',
+        borderWidth: 1,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color:'#7b7f9e', font:{size:10} }, grid: { color:'rgba(255,255,255,0.05)' } },
+        y: { ticks: { color:'#7b7f9e', font:{size:10} }, grid: { color:'rgba(255,255,255,0.05)' } },
+      }
+    }
+  });
+  var trend = '';
+  if (vals.length >= 2) {
+    var last = vals[vals.length-1], prev = vals[vals.length-2];
+    if (prev > 0) {
+      var chg = Math.round((last-prev)/prev*100);
+      trend = chg > 0 ? '▲ +'+chg+'% vs semana anterior' : chg < 0 ? '▼ '+chg+'% vs semana anterior' : 'Sin cambio vs semana anterior';
+    }
+  }
+  document.getElementById('trend-note').textContent = trend || 'Semanas con al menos 1 búsqueda para el eclipse';
+}
+
+function renderProfile(agg, total) {
+  if (!agg.length) { document.getElementById('profile-content').innerHTML = '<div class="empty-state">Sin datos</div>'; return; }
+  var sumNi=0,wNi=0, sumAd=0, famCnt=0, petCnt=0;
+  var nightBuckets={}, adultBuckets={};
+  agg.forEach(function(r){
+    var ni = nights(r.checkin, r.checkout);
+    if (ni) { sumNi += ni*r.count; wNi += r.count; nightBuckets[ni]=(nightBuckets[ni]||0)+r.count; }
+    sumAd += (r.adults||0)*r.count;
+    if(r.children>0||r.babies>0) famCnt += r.count;
+    if(r.fpa===1) petCnt += r.count;
+    adultBuckets[r.adults]=(adultBuckets[r.adults]||0)+r.count;
+  });
+  var avgNi = wNi>0?(sumNi/wNi).toFixed(1):'—';
+  var avgAd = total>0?(sumAd/total).toFixed(1):'—';
+  var topNi = Object.entries(nightBuckets).sort(function(a,b){return b[1]-a[1];})[0];
+  var topAd = Object.entries(adultBuckets).sort(function(a,b){return b[1]-a[1];})[0];
+  function row(label, val, color) {
+    return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px">'+
+      '<span style="color:var(--muted)">'+label+'</span>'+
+      '<span style="font-weight:700;color:'+(color||'var(--text)')+'">'+val+'</span></div>';
+  }
+  document.getElementById('profile-content').innerHTML =
+    row('Media noches', avgNi) +
+    row('Estancia más buscada', topNi ? topNi[0]+' noches ('+pct(topNi[1],total)+')' : '—') +
+    row('Media adultos', avgAd) +
+    row('Grupo más frecuente', topAd ? topAd[0]+' adultos ('+pct(topAd[1],total)+')' : '—') +
+    row('Con niños o bebés', pct(famCnt, total), '#f97316') +
+    row('Con mascota', pct(petCnt, total), 'var(--green)') +
+    row('Búsquedas zona', pct(agg.filter(function(r){return r.type==='zona';}).reduce(function(s,r){return s+r.count;},0), total), '#60a5fa') +
+    row('Búsquedas Kampaoh', pct(agg.filter(function(r){return r.type==='propiedad';}).reduce(function(s,r){return s+r.count;},0), total), '#4ade80');
+}
+
+function renderOppTable(agg, total) {
+  var byDest = {};
+  agg.forEach(function(r) {
+    var k = r.label;
+    if (!byDest[k]) byDest[k] = { label:k, count:0, petCnt:0, nightsSum:0, nightsN:0, adSum:0, dayMap:{} };
+    var d = byDest[k];
+    d.count += r.count;
+    if (r.fpa===1) d.petCnt += r.count;
+    var ni = nights(r.checkin, r.checkout);
+    if (ni) { d.nightsSum += ni*r.count; d.nightsN += r.count; }
+    d.adSum += (r.adults||0)*r.count;
+    d.dayMap[r.checkin] = (d.dayMap[r.checkin]||0) + r.count;
+  });
+  var dests = Object.values(byDest).sort(function(a,b){return b.count-a.count;});
+  if (!dests.length) {
+    document.getElementById('opp-tbody').innerHTML = '<tr><td colspan="8" class="empty-state">Sin datos</td></tr>';
+    return;
+  }
+  var html = '';
+  dests.forEach(function(d) {
+    var avgNi = d.nightsN>0?(d.nightsSum/d.nightsN).toFixed(1):'—';
+    var avgAd = d.count>0?(d.adSum/d.count).toFixed(1):'—';
+    var petPct = d.count>0?Math.round(d.petCnt/d.count*100):0;
+    var pctOfTotal = total>0?(d.count/total*100).toFixed(1):0;
+    var topDay = Object.entries(d.dayMap).sort(function(a,b){return b[1]-a[1];})[0];
+    var topDayStr = topDay ? dow(topDay[0])+' '+topDay[0].slice(5) : '—';
+    var priority = d.count >= total*0.1 ? '<span class="badge-high">Alta</span>' :
+                   d.count >= total*0.04 ? '<span class="badge-mid">Media</span>' :
+                   '<span class="badge-low">Baja</span>';
+    html += '<tr>'+
+      '<td title="'+d.label+'">'+d.label+'</td>'+
+      '<td style="color:var(--gold);font-weight:700">'+n(d.count)+'</td>'+
+      '<td>'+pctOfTotal+'%</td>'+
+      '<td style="color:var(--muted)">'+topDayStr+'</td>'+
+      '<td>'+avgNi+'</td>'+
+      '<td>'+avgAd+'</td>'+
+      '<td style="color:var(--green)">'+petPct+'%</td>'+
+      '<td>'+priority+'</td>'+
+      '</tr>';
+  });
+  document.getElementById('opp-tbody').innerHTML = html;
+}
+
+// ── Window & dataset controls ──────────────────────────────────────────
+window.setWindow = function(w) {
+  currentWindow = w;
+  ['core','wide','week'].forEach(function(id){
+    document.getElementById('win-'+id).className = 'win-btn' + (id===w?' active':'');
+  });
+  var ww = WINDOWS[w];
+  document.getElementById('win-info').textContent = ww.from + ' → ' + ww.to;
+  render();
+};
+
+window.setDataset = function(ds) {
+  currentDataset = ds;
+  ['filtered','all'].forEach(function(id){
+    document.getElementById('ds-'+id).className = 'ds-btn' + (id===ds?' active':'');
+  });
+  var file = ds==='all' ? 'busqueda-be-data-all-3m.json' : 'busqueda-be-data-3m.json';
+  var fallback = ds==='all' ? 'busqueda-be-data-all.json' : 'busqueda-be-data.json';
+  var cb = '?t='+Date.now();
+  document.getElementById('ds-note').textContent = 'Cargando…';
+  fetch(file+cb).catch(function(){ return fetch(fallback+cb); })
+    .then(function(r){ return r.json(); })
+    .then(function(data) {
+      ROWS = data.rows || [];
+      document.getElementById('ds-note').textContent = '';
+      render();
+    }).catch(function(e){ document.getElementById('ds-note').textContent = 'Error: '+e.message; });
+};
+
+// ── Load data ──────────────────────────────────────────────────────────
+var _cb = '?t=' + Date.now();
+fetch('busqueda-be-data-3m.json' + _cb)
+  .catch(function(){ return fetch('busqueda-be-data.json' + _cb); })
+  .then(function(r){ return r.json(); })
+  .then(function(data) {
+    ROWS = data.rows || [];
+    MAX_DATE = data.updated || '';
+    if (!MAX_DATE || MAX_DATE < '2026-01-01') {
+      var maxInt = 0;
+      for (var i=0;i<ROWS.length;i++){if(ROWS[i][0]>maxInt)maxInt=ROWS[i][0];}
+      if (maxInt>0) MAX_DATE = String(maxInt).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
+    }
+    document.getElementById('updated').textContent = (function(){
+      var p=MAX_DATE.split('-'); return p[2]+'/'+p[1]+'/'+p[0];
+    })();
+    setWindow('wide');
+    document.getElementById('win-info').textContent = WINDOWS['wide'].from + ' → ' + WINDOWS['wide'].to;
+  })
+  .catch(function(e) {
+    document.querySelector('main').innerHTML = '<div class="empty-state">Error cargando datos: '+e.message+'</div>';
+  });
+</script>
+</body>
+</html>
