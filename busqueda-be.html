@@ -362,7 +362,7 @@ footer { text-align: center; padding: 20px; color: var(--muted); font-size: 11px
 <footer>Kampaoh &middot; Datos Google Analytics 4 &middot; booking.kampaoh.com</footer>
 
 <script>
-fetch('busqueda-be-data.json').then(function(r){ return r.json(); }).then(function(data) {
+fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(function(){ return fetch('busqueda-be-data.json').then(function(r){ return r.json(); }); }).then(function(data) {
   var ROWS = data.rows || [];
   var MAX_DATE = data.updated || new Date().toISOString().slice(0,10);
 

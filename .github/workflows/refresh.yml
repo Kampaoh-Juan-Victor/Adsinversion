@@ -73,6 +73,10 @@ jobs:
         continue-on-error: true
         run: node busqueda-be-refresh.js --all
 
+      - name: Compact búsqueda BE data (últimos 90 días para web)
+        continue-on-error: true
+        run: node busqueda-be-compact.js
+
       - name: Refresh atribución data
         continue-on-error: true
         run: node atribucion-refresh.js
@@ -92,6 +96,6 @@ jobs:
           git stash
           git pull --rebase origin main
           git stash pop || true
-          git add ga4-data.json meta-data.json data.json campaigns-data.json gads-data.json tiktok-data.json meta-ads-data.json tiktok-ads-data.json google-adgroups-data.json gsc-data.json funnel-data.json busqueda-be-data.json busqueda-be-data-all.json atribucion-data.json users-by-channel.json ia-data.json
+          git add ga4-data.json meta-data.json data.json campaigns-data.json gads-data.json tiktok-data.json meta-ads-data.json tiktok-ads-data.json google-adgroups-data.json gsc-data.json funnel-data.json busqueda-be-data-3m.json busqueda-be-data-all-3m.json atribucion-data.json users-by-channel.json ia-data.json
           git diff --staged --quiet || git commit -m "chore: refresh dashboard data $(date -u +%Y-%m-%d)"
           git push
