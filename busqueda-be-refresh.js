@@ -278,8 +278,9 @@ async function refreshBusquedaBE(dateFrom, dateTo) {
   const toNum   = parseInt(dateTo.replace(/-/g, ""));
   existing.rows = existing.rows.filter(r => r[0] < fromNum || r[0] > toNum);
   for (const r of rows) existing.rows.push(r);
-  existing.rows.sort((a, b) => a[0] - b[0] || (a[2] || "").localeCompare(b[2] || ""));
-  existing.updated = dateTo;
+  existing.rows.sort((a, b) => a[0] - b[0] || (a[2] || "").localeCompare(a[2] || ""));
+  // Solo actualizar 'updated' si encontramos datos reales (evita que un período vacío sobreescriba la fecha)
+  if (rows.length > 0) existing.updated = dateTo;
   existing.cols = ["date","type","label","checkin","checkout","adults","children","babies","fpa","count"];
 
   fs.writeFileSync(DATA_PATH, JSON.stringify(existing), "utf8");
