@@ -370,9 +370,17 @@ footer { text-align: center; padding: 20px; color: var(--muted); font-size: 11px
 <footer>Kampaoh &middot; Datos Google Analytics 4 &middot; booking.kampaoh.com</footer>
 
 <script>
-fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(function(){ return fetch('busqueda-be-data.json').then(function(r){ return r.json(); }); }).then(function(data) {
+var _cb = '?t=' + Date.now();
+fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).catch(function(){ return fetch('busqueda-be-data.json' + _cb).then(function(r){ return r.json(); }); }).then(function(data) {
   var ROWS = data.rows || [];
-  var MAX_DATE = data.updated || new Date().toISOString().slice(0,10);
+  var MAX_DATE = data.updated || '';
+  // Calcular MAX_DATE real desde las filas si el campo updated falta o es sospechoso
+  if (!MAX_DATE || MAX_DATE < '2026-01-01') {
+    var maxInt = 0;
+    for (var i = 0; i < ROWS.length; i++) { if (ROWS[i][0] > maxInt) maxInt = ROWS[i][0]; }
+    if (maxInt > 0) MAX_DATE = String(maxInt).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
+  }
+  if (!MAX_DATE) MAX_DATE = new Date().toISOString().slice(0,10);
 
   document.getElementById('updated').textContent = (function(){
     var p = MAX_DATE.split('-');
