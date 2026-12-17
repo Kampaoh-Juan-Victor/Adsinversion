@@ -59,7 +59,7 @@ async function sendEclipseEmail() {
   const daysToEclipse = Math.round((new Date('2027-08-02') - new Date()) / 86400000);
 
   await transporter.sendMail({
-    from: '"Kampaoh Analytics" <hola@kampaoh.com>',
+    from: '"Kampaoh Analytics" <victorarias@kampaoh.com>',
     to: RECIPIENTS.join(', '),
     subject: `☀️ Eclipse 2027 · Demanda Booking Engine – ${today} (${daysToEclipse}d)`,
     html,
