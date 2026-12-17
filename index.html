@@ -2964,6 +2964,8 @@ var DEST_SLUGS = [
 
 function extractDestSlug(name) {
   var n = (name||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  // Campañas de cajas regalo: contienen "regalo" o "regala" → no son destino
+  if (/\bregalo\b|\bregala\b/.test(n)) return null;
   for (var i=0; i<DEST_SLUGS.length; i++) {
     if (n.indexOf(DEST_SLUGS[i]) >= 0) return DEST_SLUGS[i];
   }
