@@ -359,6 +359,9 @@ fetch('ga4-data.json').then(function(r){return r.json();}).then(function(data){
     var totRoom       = evTotals["view_room"]        || 0;
     var totPayment    = evTotals["add_payment_info"] || 0;
     var totPurchaseBE = evTotals["purchaseBE"]       || 0;
+    // GA4 stopped attributing checkout/purchase to destinations after Jul 2026 — use events dict as fallback
+    if (totCh === 0 && evTotals["begin_checkout"]) totCh = evTotals["begin_checkout"];
+    if (totP  === 0 && evTotals["purchase"])        totP  = evTotals["purchase"];
 
     // KPIs
     document.getElementById("kpi-views").textContent     = n(totV);

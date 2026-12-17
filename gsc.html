@@ -563,27 +563,9 @@ function setCustom() {
 }
 
 function loadTablesFromServer(from, to) {
-  var loading = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:20px">Consultando GSC...</td></tr>';
-  document.getElementById('tbody-queries').innerHTML = loading;
-  document.getElementById('tbody-pages').innerHTML   = loading;
-  fetch('/api/gsc?from=' + from + '&to=' + to)
-    .then(function(r) { return r.json(); })
-    .then(function(d) {
-      if (d.error) throw new Error(d.error);
-      curQueries = d.queries;
-      curPages   = d.pages;
-      if (d.byDate && d.byDate.length) { curByDate = d.byDate; }
-      if (d.summary) { curSummary = d.summary; }
-      renderKPIs();
-      renderTrend();
-      renderQueries();
-      renderPages();
-    })
-    .catch(function(e) {
-      var err = '<tr><td colspan="5" style="color:#f87171;text-align:center;padding:20px">Error: ' + e.message + '</td></tr>';
-      document.getElementById('tbody-queries').innerHTML = err;
-      document.getElementById('tbody-pages').innerHTML   = err;
-    });
+  // curQueries and curPages are already set by applyPeriod() from gsc-data.json
+  renderQueries();
+  renderPages();
 }
 
 function setCompare(mode) {
@@ -877,25 +859,11 @@ function loadKeywords() {
     var g   = document.getElementById('kwg-' + kid);
     if (g) g.innerHTML = '<span style="color:var(--muted);font-size:11px;padding:6px 0;display:block">Consultando GSC...</span>';
 
-    fetch('/api/gsc-keyword?from=' + period.from + '&to=' + period.to +
-          '&page=' + encodeURIComponent(item.t.page) +
-          '&query=' + encodeURIComponent(item.kw))
-      .then(function(r) { return r.json(); })
-      .then(function(d) {
-        done++;
-        if (d.error) throw new Error(d.error);
-        kwData[item.t.id + '|' + item.kw] = d.rows || [];
-        renderKwDays(item.t.id, item.kw, d.rows || [], period);
-        document.getElementById('kw-status').textContent = done < all.length
-          ? 'Consultando GSC... (' + done + '/' + all.length + ')'
-          : 'Actualizado · ' + period.from + ' → ' + period.to;
-      })
-      .catch(function(e) {
-        done++;
-        var g2 = document.getElementById('kwg-' + kwSafeId(item.t.id + '-' + item.kw));
-        if (g2) g2.innerHTML = '<span style="color:#f87171;font-size:11px">Error: ' + e.message + '</span>';
-        if (done === all.length) document.getElementById('kw-status').textContent = 'Completado con errores';
-      });
+    // /api/gsc-keyword requiere backend — no disponible en versión estática
+    done++;
+    var g2 = document.getElementById('kwg-' + kwSafeId(item.t.id + '-' + item.kw));
+    if (g2) g2.innerHTML = '<span style="color:var(--muted);font-size:11px">Requiere servidor local.</span>';
+    if (done === all.length) document.getElementById('kw-status').textContent = 'No disponible en versión estática';
   });
 }
 
