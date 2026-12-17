@@ -1044,10 +1044,11 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
     document.getElementById('btn-checkin-clear').style.display = hasFilter ? 'inline-block' : 'none';
     var isEclipse = checkinFrom === ECLIPSE_FROM && checkinTo === ECLIPSE_TO;
     var eclBtn = document.getElementById('btn-eclipse');
-    eclBtn.style.background   = isEclipse ? 'rgba(234,179,8,0.18)' : '';
+    eclBtn.style.background   = isEclipse ? '#ca8a04' : '';
     eclBtn.style.borderColor  = '#ca8a04';
-    eclBtn.style.color        = '#ca8a04';
+    eclBtn.style.color        = isEclipse ? '#000' : '#ca8a04';
     eclBtn.style.fontWeight   = isEclipse ? '700' : '';
+    eclBtn.style.boxShadow    = isEclipse ? '0 0 10px rgba(202,138,4,0.5)' : '';
     var note = document.getElementById('checkin-filter-note');
     if (isEclipse) {
       note.textContent = 'Eclipse total 2 ago 2027 · Banda de totalidad sobre España y Portugal';
