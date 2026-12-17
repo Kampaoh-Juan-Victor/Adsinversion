@@ -1068,8 +1068,8 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
   };
 
   // ── Filtro check-in range + Eclipse ──────────────────────────────────
-  var ECLIPSE_FROM = '2027-07-30';
-  var ECLIPSE_TO   = '2027-08-04'; // vie 30 jul → lun 2 ago + buffer
+  var ECLIPSE_FROM = '2027-07-29';
+  var ECLIPSE_TO   = '2027-08-04'; // jue 29 jul → lun 4 ago
 
   function updateCheckinFilter() {
     var hasFilter = checkinFrom || checkinTo;
