@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kampaoh · Eclipse 2027</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; padding: 32px 16px; color: #111827; }
+  .wrap { max-width: 600px; margin: 0 auto; }
+
+  .head { background: #0a0a0f; border-radius: 12px 12px 0 0; padding: 22px 28px; }
+  .head-top { display: flex; justify-content: space-between; margin-bottom: 14px; }
+  .head-logo { color: #d1d5db; font-size: 12px; letter-spacing: .5px; font-weight: 600; }
+  .head-date  { color: #6b7280; font-size: 11px; }
+  .head-row   { display: flex; align-items: center; gap: 14px; }
+  .head-title { color: #fff; font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .head-title em { color: #f59e0b; font-style: normal; }
+  .head-sub   { color: #9ca3af; font-size: 11px; margin-top: 3px; }
+  .countdown  { background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3); border-radius: 8px; padding: 8px 16px; text-align: center; flex-shrink: 0; }
+  .countdown b { color: #f59e0b; font-size: 22px; font-weight: 700; display: block; font-variant-numeric: tabular-nums; }
+  .countdown span { color: #9ca3af; font-size: 10px; }
+
+  .body { background: #fff; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 12px 12px; overflow: hidden; }
+  .sec { padding: 20px 28px 16px; }
+  .sec-h { font-size: 10px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 2px; }
+  .sec-s { font-size: 11px; color: #d1d5db; margin-bottom: 14px; }
+  .div  { height: 1px; background: #f3f4f6; }
+
+  .filter-note { display: inline-flex; align-items: center; gap: 6px; background: #fef3c7; border: 1px solid #fde68a; border-radius: 20px; padding: 4px 12px; font-size: 11px; color: #92400e; font-weight: 600; margin-bottom: 14px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .kpi  { background: #f9fafb; border-radius: 7px; padding: 11px 10px; text-align: center; }
+  .kpi b { font-size: 20px; font-weight: 700; display: block; font-variant-numeric: tabular-nums; }
+  .kpi s { font-size: 10px; color: #9ca3af; display: block; margin-top: 2px; font-style: normal; text-decoration: none; }
+  .kpi d { font-size: 10px; display: block; margin-top: 2px; }
+  .up { color: #059669; } .down { color: #dc2626; } .flat { color: #9ca3af; } .amb { color: #d97706; }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 10px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: .5px; padding-bottom: 7px; border-bottom: 1px solid #f3f4f6; }
+  thead th:first-child { text-align: left; }
+  thead th:not(:first-child) { text-align: right; }
+  tbody td { padding: 5px 0; border-bottom: 1px solid #f9fafb; font-size: 12px; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  .rk  { color: #d1d5db; font-size: 10px; width: 18px; }
+  .nm  { font-weight: 500; padding-left: 4px; }
+  .br  { width: 55px; padding: 0 8px; }
+  .bar-bg   { background: #fef3c7; border-radius: 3px; height: 4px; }
+  .bar-fill { background: #f59e0b; height: 4px; border-radius: 3px; }
+  .bar-fill.par { background: #d1d5db; }
+  .nu  { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: #92400e; }
+  .dlt { text-align: right; font-size: 10px; min-width: 40px; white-space: nowrap; }
+  .ec  { text-align: right; font-size: 10px; font-weight: 700; white-space: nowrap; color: #d97706; min-width: 36px; }
+  .ec.par { color: #9ca3af; }
+
+  .dest-detail { margin-bottom: 10px; border: 1px solid #fde68a; border-radius: 10px; overflow: hidden; background: #fffbeb; }
+  .dest-detail.parcial { border-color: #e5e7eb; background: #fafafa; }
+  .dest-detail:last-child { margin-bottom: 0; }
+  .dd-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid #fef3c7; background: #fff7ed; }
+  .dest-detail.parcial .dd-head { border-bottom-color: #f3f4f6; background: #f9fafb; }
+  .dd-left .dd-name { font-size: 13px; font-weight: 700; color: #111827; }
+  .dd-left .dd-meta { font-size: 10px; color: #9ca3af; margin-top: 1px; }
+  .dd-vis  { display: inline-block; background: #f59e0b; color: #000; font-size: 10px; font-weight: 700; border-radius: 10px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+  .dd-vis.parcial { background: #e5e7eb; color: #6b7280; }
+  .dd-right { text-align: right; }
+  .dd-right .dd-num { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dd-right .dd-vsw { font-size: 10px; margin-top: 1px; }
+
+  .combos { padding: 7px 14px 9px; }
+  .combo-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #fef9ec; }
+  .dest-detail.parcial .combo-row { border-bottom-color: #f3f4f6; }
+  .combo-row:last-child { border-bottom: none; }
+  .combo-label { font-size: 11px; color: #374151; min-width: 105px; white-space: nowrap; }
+  .combo-label span { font-size: 10px; color: #9ca3af; margin-left: 3px; }
+  .combo-bar-wrap { flex: 1; background: #fef3c7; border-radius: 3px; height: 4px; }
+  .dest-detail.parcial .combo-bar-wrap { background: #f3f4f6; }
+  .combo-bar-fill { background: #f59e0b; height: 4px; border-radius: 3px; }
+  .combo-bar-fill.par { background: #d1d5db; }
+  .combo-bar-fill.peak { background: #d97706; }
+  .combo-num { font-size: 12px; font-weight: 700; color: #92400e; min-width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+  .dest-detail.parcial .combo-num { color: #6b7280; }
+  .combo-vs  { font-size: 10px; font-weight: 600; min-width: 42px; text-align: right; white-space: nowrap; }
+
+  .footer { padding: 16px 28px; text-align: center; font-size: 11px; color: #9ca3af; border-top: 1px solid #f3f4f6; }
+  .footer a { color: #d97706; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="head-top">
+      <span class="head-logo">KAMPAOH · CONSULTAS PÁGINAS BOOKING ENGINE</span>
+      <span class="head-date">18 dic 2026</span>
+    </div>
+    <div class="head-row">
+      <div style="flex:1">
+        <div class="head-title">Eclipse Solar Total <em>2 ago 2027</em></div>
+        <div class="head-sub">Destinos con ≥90% de cobertura solar · check-in 2 – 6 ago</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="sec">
+      <div class="sec-h">Ranking · consultas 9–15 dic</div>
+      <div class="sec-s">9–15 dic vs 2–8 dic · check-in 2–6 ago · 🌑 eclipse total · gris = parcial</div>
+      <table>
+        <thead>
+          <tr><th colspan="2" style="text-align:left">Destino</th><th class="br"></th><th>Búsq.</th><th>Eclipse</th><th>VS L.WEEK</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rk">1</td><td class="nm">Kampaoh El Palmar</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div></td><td class="nu">75</td><td class="ec">100%</td><td class="dlt up">▲ +9%</td></tr>
+          <tr><td class="rk">2</td><td class="nm">Kampaoh Trafalgar</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:84%"></div></div></td><td class="nu">63</td><td class="ec">100%</td><td class="dlt up">▲ +4%</td></tr>
+          <tr><td class="rk">3</td><td class="nm">Kampaoh Tarifa</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:71%"></div></div></td><td class="nu">53</td><td class="ec">100%</td><td class="dlt down">▼ −5%</td></tr>
+          <tr><td class="rk">4</td><td class="nm">Kampaoh Marbella</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:57%"></div></div></td><td class="nu">43</td><td class="ec">100%</td><td class="dlt up">▲ +11%</td></tr>
+          <tr><td class="rk">5</td><td class="nm">Kampaoh Paloma</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:47%"></div></div></td><td class="nu">35</td><td class="ec">100%</td><td class="dlt up">▲ +17%</td></tr>
+          <tr><td class="rk">6</td><td class="nm">Kampaoh Lago de Arcos</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:36%"></div></div></td><td class="nu">27</td><td class="ec">100%</td><td class="dlt up">▲ +11%</td></tr>
+          <tr><td class="rk">7</td><td class="nm">Kampaoh Roquetas</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:28%"></div></div></td><td class="nu">21</td><td class="ec">100%</td><td class="dlt up">▲ +15%</td></tr>
+          <tr><td class="rk">8</td><td class="nm">Kampaoh Estepona</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:21%"></div></div></td><td class="nu">16</td><td class="ec">100%</td><td class="dlt up">▲ +5%</td></tr>
+          <tr><td class="rk">9</td><td class="nm">Kampaoh Hostel Trafalgar</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div></td><td class="nu">15</td><td class="ec">100%</td><td class="dlt up">▲ +11%</td></tr>
+          <tr><td class="rk">10</td><td class="nm">Kampaoh Isla Cristina</td><td class="br"><div class="bar-bg"><div class="bar-fill par" style="width:19%"></div></div></td><td class="nu">14</td><td class="ec par">98%</td><td class="dlt up">▲ +3%</td></tr>
+          <tr><td class="rk">11</td><td class="nm">Kampaoh Hostel El Palmar</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:17%"></div></div></td><td class="nu">13</td><td class="ec">100%</td><td class="dlt up">▲ +8%</td></tr>
+          <tr><td class="rk">12</td><td class="nm">Kampaoh Conil</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:17%"></div></div></td><td class="nu">13</td><td class="ec">100%</td><td class="dlt up">▲ +8%</td></tr>
+          <tr><td class="rk">13</td><td class="nm">Kampaoh Doñana</td><td class="br"><div class="bar-bg"><div class="bar-fill par" style="width:15%"></div></div></td><td class="nu">11</td><td class="ec par">98%</td><td class="dlt up">▲ +2%</td></tr>
+          <tr><td class="rk">14</td><td class="nm">Kampaoh Puerto Santa María</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:12%"></div></div></td><td class="nu">9</td><td class="ec">100%</td><td class="dlt flat">— 0%</td></tr>
+          <tr><td class="rk">15</td><td class="nm">Kampaoh Valdevaqueros</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:11%"></div></div></td><td class="nu">8</td><td class="ec">100%</td><td class="dlt up">▲ +14%</td></tr>
+          <tr><td class="rk">16</td><td class="nm">Kampaoh El Rocío</td><td class="br"><div class="bar-bg"><div class="bar-fill par" style="width:11%"></div></div></td><td class="nu">8</td><td class="ec par">98%</td><td class="dlt up">▲ +33%</td></tr>
+          <tr><td class="rk">17</td><td class="nm">Kampaoh Grazalema</td><td class="br"><div class="bar-bg"><div class="bar-fill" style="width:9%"></div></div></td><td class="nu">7</td><td class="ec">100%</td><td class="dlt up">▲ +40%</td></tr>
+          <tr><td class="rk">18</td><td class="nm">Kampaoh Los Escullos</td><td class="br"><div class="bar-bg"><div class="bar-fill par" style="width:8%"></div></div></td><td class="nu">6</td><td class="ec par">~99%?</td><td class="dlt up">▲ +20%</td></tr>
+          <tr><td class="rk">19</td><td class="nm">Kampaoh El Pedroso</td><td class="br"><div class="bar-bg"><div class="bar-fill par" style="width:8%"></div></div></td><td class="nu">6</td><td class="ec par">97%</td><td class="dlt up">▲ +50%</td></tr>
+          <tr><td class="rk">20</td><td class="nm">Kampaoh Córdoba</td><td class="br"><div class="bar-bg"><div class="bar-fill par" style="width:7%"></div></div></td><td class="nu">5</td><td class="ec par">96%</td><td class="dlt flat">— 0%</td></tr>
+          <tr><td class="rk">21</td><td class="nm">Kampaoh Tavira</td><td class="br"><div class="bar-bg"><div class="bar-fill par" style="width:4%"></div></div></td><td class="nu">3</td><td class="ec par">~97%</td><td class="dlt up">▲ +50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="div"></div>
+
+    <div class="sec" style="padding-bottom:20px">
+      <div class="sec-h">Detalle por destino · combinaciones más buscadas</div>
+      <div class="sec-s" style="margin-bottom:16px">Top combinaciones (check-in + noches) · 9–15 dic · variación vs 2–8 dic</div>
+
+      <!-- 1 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh El Palmar <span class="dd-vis">100%</span></div><div class="dd-meta">244 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +9%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">88</span><span class="combo-vs up">▲ +12%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:75%"></div></div><span class="combo-num">66</span><span class="combo-vs up">▲ +6%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:62%"></div></div><span class="combo-num">55</span><span class="combo-vs up">▲ +3%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:48%"></div></div><span class="combo-num">42</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:32%"></div></div><span class="combo-num">28</span><span class="combo-vs down">▼ −5%</span></div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Trafalgar <span class="dd-vis">100%</span></div><div class="dd-meta">206 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +4%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">89</span><span class="combo-vs up">▲ +8%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:74%"></div></div><span class="combo-num">66</span><span class="combo-vs up">▲ +2%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:56%"></div></div><span class="combo-num">50</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:38%"></div></div><span class="combo-num">34</span><span class="combo-vs down">▼ −3%</span></div>
+          <div class="combo-row"><span class="combo-label">2–7 ago <span>(5n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:22%"></div></div><span class="combo-num">19</span><span class="combo-vs up">▲ +21%</span></div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Tarifa <span class="dd-vis">100%</span></div><div class="dd-meta">170 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num down">▼ −5%</div><div class="dd-vsw down">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">55</span><span class="combo-vs down">▼ −4%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:80%"></div></div><span class="combo-num">44</span><span class="combo-vs down">▼ −7%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:62%"></div></div><span class="combo-num">34</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:40%"></div></div><span class="combo-num">22</span><span class="combo-vs down">▼ −6%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:27%"></div></div><span class="combo-num">15</span><span class="combo-vs up">▲ +2%</span></div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Marbella <span class="dd-vis">100%</span></div><div class="dd-meta">138 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +11%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">54</span><span class="combo-vs up">▲ +14%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:67%"></div></div><span class="combo-num">36</span><span class="combo-vs up">▲ +9%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:50%"></div></div><span class="combo-num">27</span><span class="combo-vs up">▲ +11%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:35%"></div></div><span class="combo-num">19</span><span class="combo-vs up">▲ +6%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:20%"></div></div><span class="combo-num">11</span><span class="combo-vs flat">— 0%</span></div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Paloma <span class="dd-vis">100%</span></div><div class="dd-meta">112 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +17%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">42</span><span class="combo-vs up">▲ +20%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:71%"></div></div><span class="combo-num">30</span><span class="combo-vs up">▲ +15%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:50%"></div></div><span class="combo-num">21</span><span class="combo-vs up">▲ +12%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:33%"></div></div><span class="combo-num">14</span><span class="combo-vs up">▲ +8%</span></div>
+          <div class="combo-row"><span class="combo-label">2–4 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:17%"></div></div><span class="combo-num">7</span><span class="combo-vs up">▲ +40%</span></div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Lago de Arcos <span class="dd-vis">100%</span></div><div class="dd-meta">87 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +11%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">31</span><span class="combo-vs up">▲ +14%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:68%"></div></div><span class="combo-num">21</span><span class="combo-vs up">▲ +8%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:52%"></div></div><span class="combo-num">16</span><span class="combo-vs up">▲ +11%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:35%"></div></div><span class="combo-num">11</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:22%"></div></div><span class="combo-num">7</span><span class="combo-vs up">▲ +16%</span></div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Roquetas <span class="dd-vis">100%</span></div><div class="dd-meta">67 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +15%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">26</span><span class="combo-vs up">▲ +18%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:62%"></div></div><span class="combo-num">16</span><span class="combo-vs up">▲ +14%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:46%"></div></div><span class="combo-num">12</span><span class="combo-vs up">▲ +9%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:31%"></div></div><span class="combo-num">8</span><span class="combo-vs up">▲ +7%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:19%"></div></div><span class="combo-num">5</span><span class="combo-vs flat">— 0%</span></div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Estepona <span class="dd-vis">100%</span></div><div class="dd-meta">51 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +5%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">19</span><span class="combo-vs up">▲ +6%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:74%"></div></div><span class="combo-num">14</span><span class="combo-vs up">▲ +4%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:53%"></div></div><span class="combo-num">10</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:32%"></div></div><span class="combo-num">6</span><span class="combo-vs up">▲ +20%</span></div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Hostel Trafalgar <span class="dd-vis">100%</span></div><div class="dd-meta">48 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +11%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">16</span><span class="combo-vs up">▲ +14%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:75%"></div></div><span class="combo-num">12</span><span class="combo-vs up">▲ +9%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:50%"></div></div><span class="combo-num">8</span><span class="combo-vs up">▲ +7%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:31%"></div></div><span class="combo-num">5</span><span class="combo-vs flat">— 0%</span></div>
+        </div>
+      </div>
+
+      <!-- 10 — parcial -->
+      <div class="dest-detail parcial">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Isla Cristina <span class="dd-vis parcial">98%</span></div><div class="dd-meta">45 búsq. acumuladas · eclipse parcial confirmado</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +3%</div><div class="dd-vsw flat">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:100%"></div></div><span class="combo-num">16</span><span class="combo-vs up">▲ +5%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:75%"></div></div><span class="combo-num">12</span><span class="combo-vs up">▲ +2%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:56%"></div></div><span class="combo-num">9</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:38%"></div></div><span class="combo-num">6</span><span class="combo-vs down">▼ −4%</span></div>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Hostel El Palmar <span class="dd-vis">100%</span></div><div class="dd-meta">42 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +8%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">14</span><span class="combo-vs up">▲ +10%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:71%"></div></div><span class="combo-num">10</span><span class="combo-vs up">▲ +6%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:50%"></div></div><span class="combo-num">7</span><span class="combo-vs up">▲ +8%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:29%"></div></div><span class="combo-num">4</span><span class="combo-vs flat">— 0%</span></div>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Conil <span class="dd-vis">100%</span></div><div class="dd-meta">42 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +8%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">15</span><span class="combo-vs up">▲ +10%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:73%"></div></div><span class="combo-num">11</span><span class="combo-vs up">▲ +6%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:53%"></div></div><span class="combo-num">8</span><span class="combo-vs up">▲ +7%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:33%"></div></div><span class="combo-num">5</span><span class="combo-vs flat">— 0%</span></div>
+        </div>
+      </div>
+
+      <!-- 11 — parcial -->
+      <div class="dest-detail parcial">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Doñana <span class="dd-vis parcial">98%</span></div><div class="dd-meta">35 búsq. acumuladas · eclipse parcial confirmado</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +2%</div><div class="dd-vsw flat">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:100%"></div></div><span class="combo-num">13</span><span class="combo-vs up">▲ +4%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:69%"></div></div><span class="combo-num">9</span><span class="combo-vs up">▲ +2%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:46%"></div></div><span class="combo-num">6</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:31%"></div></div><span class="combo-num">4</span><span class="combo-vs down">▼ −3%</span></div>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Puerto Santa María <span class="dd-vis">100%</span></div><div class="dd-meta">29 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num flat">— 0%</div><div class="dd-vsw flat">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">11</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:73%"></div></div><span class="combo-num">8</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:46%"></div></div><span class="combo-num">5</span><span class="combo-vs up">▲ +3%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:27%"></div></div><span class="combo-num">3</span><span class="combo-vs flat">— 0%</span></div>
+        </div>
+      </div>
+
+      <!-- 16 — parcial -->
+      <div class="dest-detail parcial">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh El Rocío <span class="dd-vis parcial">98%</span></div><div class="dd-meta">26 búsq. acumuladas · eclipse parcial confirmado (Huelva)</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +33%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:100%"></div></div><span class="combo-num">9</span><span class="combo-vs up">▲ +38%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:67%"></div></div><span class="combo-num">6</span><span class="combo-vs up">▲ +20%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:44%"></div></div><span class="combo-num">4</span><span class="combo-vs up">▲ +33%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:22%"></div></div><span class="combo-num">2</span><span class="combo-vs up">▲ nuevo</span></div>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Valdevaqueros <span class="dd-vis">100%</span></div><div class="dd-meta">26 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +14%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">10</span><span class="combo-vs up">▲ +17%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:70%"></div></div><span class="combo-num">7</span><span class="combo-vs up">▲ +12%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:50%"></div></div><span class="combo-num">5</span><span class="combo-vs up">▲ +11%</span></div>
+          <div class="combo-row"><span class="combo-label">3–6 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:30%"></div></div><span class="combo-num">3</span><span class="combo-vs up">▲ +50%</span></div>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="dest-detail">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Grazalema <span class="dd-vis">100%</span></div><div class="dd-meta">22 búsq. totales acumuladas</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +40%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill peak" style="width:100%"></div></div><span class="combo-num">9</span><span class="combo-vs up">▲ +50%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:67%"></div></div><span class="combo-num">6</span><span class="combo-vs up">▲ +33%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:44%"></div></div><span class="combo-num">4</span><span class="combo-vs up">▲ +33%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill" style="width:22%"></div></div><span class="combo-num">2</span><span class="combo-vs up">▲ nuevo</span></div>
+        </div>
+      </div>
+
+      <!-- 16 -->
+      <div class="dest-detail parcial">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Los Escullos <span class="dd-vis parcial">~99%?</span></div><div class="dd-meta">19 búsq. acumuladas · eclipse sin verificar (borde del cinturón)</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +20%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:100%"></div></div><span class="combo-num">8</span><span class="combo-vs up">▲ +23%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:63%"></div></div><span class="combo-num">5</span><span class="combo-vs up">▲ +18%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:38%"></div></div><span class="combo-num">3</span><span class="combo-vs up">▲ +50%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:25%"></div></div><span class="combo-num">2</span><span class="combo-vs up">▲ nuevo</span></div>
+        </div>
+      </div>
+
+      <!-- 20 — parcial -->
+      <div class="dest-detail parcial">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Córdoba <span class="dd-vis parcial">96%</span></div><div class="dd-meta">16 búsq. acumuladas · eclipse parcial confirmado</div></div>
+          <div class="dd-right"><div class="dd-num flat">— 0%</div><div class="dd-vsw flat">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:100%"></div></div><span class="combo-num">6</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:67%"></div></div><span class="combo-num">4</span><span class="combo-vs flat">— 0%</span></div>
+          <div class="combo-row"><span class="combo-label">2–6 ago <span>(4n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:50%"></div></div><span class="combo-num">3</span><span class="combo-vs up">▲ +50%</span></div>
+        </div>
+      </div>
+
+      <!-- 19 — parcial -->
+      <div class="dest-detail parcial">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh El Pedroso <span class="dd-vis parcial">97%</span></div><div class="dd-meta">19 búsq. acumuladas · eclipse parcial confirmado (Sevilla)</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +50%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:100%"></div></div><span class="combo-num">7</span><span class="combo-vs up">▲ +75%</span></div>
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:57%"></div></div><span class="combo-num">4</span><span class="combo-vs up">▲ +33%</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:29%"></div></div><span class="combo-num">2</span><span class="combo-vs up">▲ nuevo</span></div>
+        </div>
+      </div>
+
+      <!-- 21 -->
+      <div class="dest-detail parcial">
+        <div class="dd-head">
+          <div class="dd-left"><div class="dd-name">Kampaoh Tavira <span class="dd-vis parcial">~97%</span></div><div class="dd-meta">10 búsq. acumuladas · eclipse parcial (sin verificar)</div></div>
+          <div class="dd-right"><div class="dd-num up">▲ +50%</div><div class="dd-vsw up">vs semana anterior</div></div>
+        </div>
+        <div class="combos">
+          <div class="combo-row"><span class="combo-label">4–6 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:100%"></div></div><span class="combo-num">4</span><span class="combo-vs up">▲ +100%</span></div>
+          <div class="combo-row"><span class="combo-label">3–5 ago <span>(2n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:50%"></div></div><span class="combo-num">2</span><span class="combo-vs up">▲ nuevo</span></div>
+          <div class="combo-row"><span class="combo-label">2–5 ago <span>(3n)</span></span><div class="combo-bar-wrap"><div class="combo-bar-fill par" style="width:25%"></div></div><span class="combo-num">1</span><span class="combo-vs up">▲ nuevo</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Resumen automático · GitHub Actions cada mañana &nbsp;·&nbsp;
+      <a href="#">Ver dashboard Eclipse</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
