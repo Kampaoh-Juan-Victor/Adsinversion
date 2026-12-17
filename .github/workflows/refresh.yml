@@ -65,13 +65,13 @@ jobs:
         continue-on-error: true
         run: node funnel-refresh.js
 
-      - name: Refresh búsqueda BE data
+      - name: Refresh búsqueda BE data (últimos 95 días)
         continue-on-error: true
-        run: node busqueda-be-refresh.js
+        run: node busqueda-be-refresh.js --from=$(date -u -d "94 days ago" +%Y-%m-%d) --to=$(date -u -d "2 days ago" +%Y-%m-%d)
 
-      - name: Refresh búsqueda BE data (all traffic)
+      - name: Refresh búsqueda BE data all traffic (últimos 95 días)
         continue-on-error: true
-        run: node busqueda-be-refresh.js --all
+        run: node busqueda-be-refresh.js --all --from=$(date -u -d "94 days ago" +%Y-%m-%d) --to=$(date -u -d "2 days ago" +%Y-%m-%d)
 
       - name: Compact búsqueda BE data (últimos 90 días para web)
         continue-on-error: true

@@ -67,6 +67,10 @@ main { padding: 24px 32px 32px; max-width: 1440px; margin: 0 auto; }
 .kpi.kpi-destinos .value { color: #a78bfa; }
 .kpi.kpi-mascota  .value { color: var(--mascota); }
 .kpi .sub { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.kpi-delta { font-size: 12px; font-weight: 700; margin-top: 5px; letter-spacing: -0.2px; }
+.kpi-delta.up   { color: #10b981; }
+.kpi-delta.down { color: #ef4444; }
+.kpi-delta.flat { color: var(--muted); }
 
 .charts-row { display: grid; grid-template-columns: 1fr 300px; gap: 20px; margin-bottom: 24px; }
 .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
@@ -236,15 +240,15 @@ footer { text-align: center; padding: 20px; color: var(--muted); font-size: 11px
 
 <div class="period-bar">
   <span class="period-label">Período</span>
-  <button class="period-btn" id="btn-ayer">Ayer</button>
-  <button class="period-btn" id="btn-antes">Anteayer</button>
   <button class="period-btn active" id="btn-7">Ult. 7 días</button>
-  <button class="period-btn" id="btn-14">Ult. 14 días</button>
+  <button class="period-btn" id="btn-15">Ult. 15 días</button>
+  <button class="period-btn" id="btn-30">Ult. 30 días</button>
+  <button class="period-btn" id="btn-90">Ult. 90 días</button>
   <span class="period-label" style="margin-left:12px">Personalizado</span>
   <input type="date" id="date-from" class="date-input">
   <span class="date-sep">→</span>
   <input type="date" id="date-to" class="date-input">
-  <span class="delay-note">⏱ GA4 tiene retraso de 2 días</span>
+  <span class="delay-note">⏱ Excluye hoy y ayer · Compara vs período anterior</span>
 </div>
 
 <div class="filter-bar">
@@ -284,21 +288,25 @@ footer { text-align: center; padding: 20px; color: var(--muted); font-size: 11px
       <div class="label">Total búsquedas</div>
       <div class="value" id="kpi-total">—</div>
       <div class="sub" id="kpi-total-sub"></div>
+      <div class="kpi-delta" id="kpi-total-delta"></div>
     </div>
     <div class="kpi kpi-combos">
       <div class="label">Combinaciones únicas</div>
       <div class="value" id="kpi-combos">—</div>
       <div class="sub">destino + fechas + ocupantes</div>
+      <div class="kpi-delta" id="kpi-combos-delta"></div>
     </div>
     <div class="kpi kpi-destinos">
       <div class="label">Destinos buscados</div>
       <div class="value" id="kpi-destinos">—</div>
       <div class="sub" id="kpi-destinos-sub"></div>
+      <div class="kpi-delta" id="kpi-destinos-delta"></div>
     </div>
     <div class="kpi kpi-mascota">
       <div class="label">Con mascota</div>
       <div class="value" id="kpi-mascota">—</div>
       <div class="sub" id="kpi-mascota-sub"></div>
+      <div class="kpi-delta" id="kpi-mascota-delta"></div>
     </div>
   </div>
 
@@ -404,15 +412,23 @@ fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(fu
   }
   function presetRange(preset) {
     var today=new Date().toISOString().slice(0,10);
-    var to=today<MAX_DATE?today:MAX_DATE;
-    if(preset==='yesterday')     return {from:addDays(today,-1),to:addDays(today,-1)};
-    if(preset==='day_before')    return {from:addDays(today,-2),to:addDays(today,-2)};
-    if(preset==='last_7_days')  return {from:addDays(today,-6),to};
-    if(preset==='last_14_days') return {from:addDays(today,-13),to};
-    if(preset==='last_30_days') return {from:addDays(today,-29),to};
-    if(preset==='this_month')   return {from:startOfMonth(to),to};
+    // Excluir hoy y ayer (GA4 con retraso de 2 días)
+    var safeTo=addDays(today,-2);
+    if(safeTo>MAX_DATE) safeTo=MAX_DATE;
+    if(preset==='last_7_days')  return {from:addDays(safeTo,-6),  to:safeTo};
+    if(preset==='last_15_days') return {from:addDays(safeTo,-14), to:safeTo};
+    if(preset==='last_30_days') return {from:addDays(safeTo,-29), to:safeTo};
+    if(preset==='last_90_days') return {from:addDays(safeTo,-89), to:safeTo};
+    if(preset==='this_month')   return {from:startOfMonth(safeTo),to:safeTo};
     if(preset==='last_month')   return prevMonthRange();
-    return {from:addDays(today,-6),to};
+    return {from:addDays(safeTo,-6),to:safeTo};
+  }
+
+  function prevPeriodRange(from, to) {
+    var days=Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000);
+    var pTo=addDays(from,-1);
+    var pFrom=addDays(pTo,-days);
+    return {from:pFrom,to:pTo};
   }
   function todayISO() { return new Date().toISOString().slice(0,10); }
 
@@ -560,14 +576,43 @@ fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(fu
       weightedN+=r.count;
     });
 
+    // ── Comparativa vs período anterior ───────────────────────────────────
+    var prev=prevPeriodRange(from,to);
+    var prevAllRows=aggregate(prev.from,prev.to);
+    var prevRows=applyFilters(prevAllRows, destFilter, mascolaActive, proximasActive, null, typeFilter);
+    var prevCount=0, prevMascota=0; var prevDests=new Set();
+    prevRows.forEach(function(r){ prevCount+=r.count; if(r.fpa===1)prevMascota+=r.count; prevDests.add(r.label); });
+
+    function deltaHtml(curr, prev) {
+      if(!prev) return '';
+      var diff=curr-prev;
+      var pctD=Math.round(diff/prev*100);
+      var sign=diff>0?'▲':'▼';
+      var cls=diff>0?'up':diff<0?'down':'flat';
+      return '<span class="kpi-delta '+cls+'">'+(diff>0?'+':'')+pctD+'% '+sign+' vs anterior ('+n(prev)+')</span>';
+    }
+    function deltaHtmlPct(curr, prev) {
+      // curr and prev are pct strings like "12.3%"
+      var c=parseFloat(curr), p=parseFloat(prev);
+      if(isNaN(c)||isNaN(p)||!p) return '';
+      var diff=(c-p).toFixed(1);
+      var cls=c>p?'up':c<p?'down':'flat';
+      var sign=c>p?'+':'';
+      return '<span class="kpi-delta '+cls+'">'+sign+diff+' pp vs anterior ('+p.toFixed(1)+'%)</span>';
+    }
+
     // KPIs
     document.getElementById('kpi-total').textContent=n(totCount);
     document.getElementById('kpi-total-sub').textContent=fmtDate(from)+' – '+fmtDate(to);
+    document.getElementById('kpi-total-delta').innerHTML=deltaHtml(totCount, prevCount);
     document.getElementById('kpi-combos').textContent=n(rows.length);
+    document.getElementById('kpi-combos-delta').innerHTML=deltaHtml(rows.length, prevRows.length);
     document.getElementById('kpi-destinos').textContent=n(destSet.size);
     document.getElementById('kpi-destinos-sub').textContent='destinos distintos';
+    document.getElementById('kpi-destinos-delta').innerHTML=deltaHtml(destSet.size, prevDests.size);
     document.getElementById('kpi-mascota').textContent=pct(totMascota,totCount);
     document.getElementById('kpi-mascota-sub').textContent=n(totMascota)+' búsquedas con mascota';
+    document.getElementById('kpi-mascota-delta').innerHTML=deltaHtmlPct(pct(totMascota,totCount), pct(prevMascota,prevCount));
 
     // Filter count
     document.getElementById('filter-count').textContent=
@@ -707,7 +752,7 @@ fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(fu
   }
 
   // ── Period buttons ────────────────────────────────────────────────────
-  var btnMap={'btn-ayer':'yesterday','btn-antes':'day_before','btn-7':'last_7_days','btn-14':'last_14_days'};
+  var btnMap={'btn-7':'last_7_days','btn-15':'last_15_days','btn-30':'last_30_days','btn-90':'last_90_days'};
   var btnIds=Object.keys(btnMap);
 
   function setActiveBtn(activeId){
@@ -969,7 +1014,7 @@ fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(fu
 
   // ── Initial render ─────────────────────────────────────────────────────
   populateDestSelect();
-  applyPreset('last_7_days','btn-7');
+  applyPreset('last_7_days', 'btn-7');
 
   // ── Toggle intención real / todo el tráfico ──────────────────────────
   var datasetMode = 'filtered';
@@ -983,8 +1028,10 @@ fetch('busqueda-be-data-3m.json').then(function(r){ return r.json(); }).catch(fu
     if (noteEl) noteEl.innerHTML = isAll
       ? '<span class="dn-icon">🌐</span><span><strong>Todo el tráfico</strong> — incluye cualquier visita con fechas independientemente del origen: anuncios, orgánico, WordPress con parámetros prerrellenados y directo.</span>'
       : '<span class="dn-icon">🎯</span><span><strong>Intención real</strong> — solo usuarios que ya navegaban dentro del booking engine. Excluye visitas llegadas desde WordPress, anuncios u otras webs con parámetros prerrellenados.</span>';
-    var file = isAll ? 'busqueda-be-data-all.json' : 'busqueda-be-data.json';
+    var file = isAll ? 'busqueda-be-data-all-3m.json' : 'busqueda-be-data-3m.json';
+    var fallback = isAll ? 'busqueda-be-data-all.json' : 'busqueda-be-data.json';
     fetch(file + '?t=' + Date.now())
+      .catch(function(){ return fetch(fallback + '?t=' + Date.now()); })
       .then(function(r){ return r.json(); })
       .then(function(d){
         ROWS = d.rows || [];
