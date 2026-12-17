@@ -266,6 +266,16 @@ footer { text-align: center; padding: 20px; color: var(--muted); font-size: 11px
   <button id="btn-csv" class="export-btn">⬇ CSV</button>
 </div>
 
+<div class="filter-bar" id="checkin-filter-bar" style="background:rgba(234,179,8,0.06); border-color:rgba(234,179,8,0.25);">
+  <span class="period-label" style="color:#ca8a04">Check-in</span>
+  <input type="date" id="checkin-from" class="date-input" placeholder="Desde">
+  <span class="date-sep">→</span>
+  <input type="date" id="checkin-to" class="date-input" placeholder="Hasta">
+  <button id="btn-eclipse" class="toggle-btn" style="border-color:#ca8a04;color:#ca8a04;margin-left:8px">🌑 Eclipse 2027 (vie–lun)</button>
+  <button id="btn-checkin-clear" class="export-btn" style="display:none">✕ Quitar filtro</button>
+  <span id="checkin-filter-note" style="font-size:11px;color:#ca8a04;margin-left:4px"></span>
+</div>
+
 <div class="dataset-note" id="dataset-note">
   <span class="dn-icon">🎯</span>
   <span><strong>Intención real</strong> — solo usuarios que ya navegaban dentro del booking engine. Excluye visitas llegadas desde WordPress, anuncios u otras webs con parámetros prerrellenados.</span>
@@ -460,7 +470,7 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
     return Object.values(map);
   }
 
-  function applyFilters(rows, destText, mascolaOnly, proximasOnly, monthFilter, typeFlt) {
+  function applyFilters(rows, destText, mascolaOnly, proximasOnly, monthFilter, typeFlt, checkinFrom, checkinTo) {
     var today=todayISO();
     return rows.filter(function(r){
       if(typeFlt && r.type !== typeFlt) return false;
@@ -468,6 +478,8 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
       if(mascolaOnly && r.fpa!==1) return false;
       if(proximasOnly && r.checkin<today) return false;
       if(monthFilter && r.checkin.slice(0,7)!==monthFilter) return false;
+      if(checkinFrom && r.checkin < checkinFrom) return false;
+      if(checkinTo   && r.checkin > checkinTo)   return false;
       return true;
     });
   }
@@ -486,6 +498,7 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
   var selectedMonth=null;
   var typeFilter=null; // null | 'zona' | 'propiedad'
   var chartInst=null;
+  var checkinFrom='', checkinTo='';
 
   var COLS=[
     {key:'type',     label:'Tipo',       cls:'', noSort:true},
@@ -553,9 +566,9 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
   function renderDashboard(from, to) {
     currentFrom=from; currentTo=to;
     var allRows=aggregate(from,to);
-    var rowsForBar=applyFilters(allRows, destFilter, false, false, null, typeFilter);
+    var rowsForBar=applyFilters(allRows, destFilter, false, false, null, typeFilter, checkinFrom, checkinTo);
     renderMonthBar(rowsForBar);
-    var rows=applyFilters(allRows, destFilter, mascolaActive, proximasActive, selectedMonth, typeFilter);
+    var rows=applyFilters(allRows, destFilter, mascolaActive, proximasActive, selectedMonth, typeFilter, checkinFrom, checkinTo);
 
     // Sort
     rows.sort(function(a,b){
@@ -588,7 +601,7 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
     // ── Comparativa vs período anterior ───────────────────────────────────
     var prev=prevPeriodRange(from,to);
     var prevAllRows=aggregate(prev.from,prev.to);
-    var prevRows=applyFilters(prevAllRows, destFilter, mascolaActive, proximasActive, null, typeFilter);
+    var prevRows=applyFilters(prevAllRows, destFilter, mascolaActive, proximasActive, null, typeFilter, checkinFrom, checkinTo);
     var prevCount=0, prevMascota=0; var prevDests=new Set();
     prevRows.forEach(function(r){ prevCount+=r.count; if(r.fpa===1)prevMascota+=r.count; prevDests.add(r.label); });
 
@@ -1019,6 +1032,73 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
   document.getElementById('btn-clear-month').onclick=function(){
     selectedMonth=null;
     renderDashboard(currentFrom,currentTo);
+  };
+
+  // ── Filtro check-in range + Eclipse ──────────────────────────────────
+  var ECLIPSE_FROM = '2027-07-30';
+  var ECLIPSE_TO   = '2027-08-04'; // vie 30 jul → lun 2 ago + buffer
+
+  function updateCheckinFilter() {
+    var hasFilter = checkinFrom || checkinTo;
+    document.getElementById('btn-checkin-clear').style.display = hasFilter ? 'inline-block' : 'none';
+    var isEclipse = checkinFrom === ECLIPSE_FROM && checkinTo === ECLIPSE_TO;
+    var eclBtn = document.getElementById('btn-eclipse');
+    eclBtn.style.background   = isEclipse ? 'rgba(234,179,8,0.18)' : '';
+    eclBtn.style.borderColor  = '#ca8a04';
+    eclBtn.style.color        = '#ca8a04';
+    eclBtn.style.fontWeight   = isEclipse ? '700' : '';
+    var note = document.getElementById('checkin-filter-note');
+    if (isEclipse) {
+      note.textContent = 'Eclipse total 2 ago 2027 · Banda de totalidad sobre España y Portugal';
+    } else if (hasFilter) {
+      note.textContent = checkinFrom + (checkinTo ? ' → ' + checkinTo : '');
+    } else {
+      note.textContent = '';
+    }
+    // Si hay filtro eclipse activar "Solo próximas" automáticamente
+    if (isEclipse && !proximasActive) {
+      proximasActive = true;
+      document.getElementById('btn-proximas').className = 'toggle-btn active';
+    }
+  }
+
+  document.getElementById('checkin-from').addEventListener('change', function() {
+    checkinFrom = this.value;
+    updateCheckinFilter();
+    renderDashboard(currentFrom, currentTo);
+  });
+  document.getElementById('checkin-to').addEventListener('change', function() {
+    checkinTo = this.value;
+    updateCheckinFilter();
+    renderDashboard(currentFrom, currentTo);
+  });
+
+  document.getElementById('btn-eclipse').onclick = function() {
+    var isActive = checkinFrom === ECLIPSE_FROM && checkinTo === ECLIPSE_TO;
+    if (isActive) {
+      checkinFrom = ''; checkinTo = '';
+      document.getElementById('checkin-from').value = '';
+      document.getElementById('checkin-to').value   = '';
+    } else {
+      checkinFrom = ECLIPSE_FROM; checkinTo = ECLIPSE_TO;
+      document.getElementById('checkin-from').value = ECLIPSE_FROM;
+      document.getElementById('checkin-to').value   = ECLIPSE_TO;
+      // Para ver el máximo de búsquedas adelantadas, ampliar período de búsqueda
+      if (currentFrom > '2026-06-01' || !currentFrom) {
+        applyPreset('last_90_days', 'btn-90');
+        return;
+      }
+    }
+    updateCheckinFilter();
+    renderDashboard(currentFrom, currentTo);
+  };
+
+  document.getElementById('btn-checkin-clear').onclick = function() {
+    checkinFrom = ''; checkinTo = '';
+    document.getElementById('checkin-from').value = '';
+    document.getElementById('checkin-to').value   = '';
+    updateCheckinFilter();
+    renderDashboard(currentFrom, currentTo);
   };
 
   // ── Initial render ─────────────────────────────────────────────────────
