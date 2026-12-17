@@ -57,6 +57,34 @@ jobs:
           TIKTOK_ADVERTISER_ID: ${{ secrets.TIKTOK_ADVERTISER_ID }}
         run: node tiktok-refresh.js
 
+      - name: Refresh Google Search Console data
+        continue-on-error: true
+        run: node gsc-refresh.js
+
+      - name: Refresh funnel data
+        continue-on-error: true
+        run: node funnel-refresh.js
+
+      - name: Refresh búsqueda BE data
+        continue-on-error: true
+        run: node busqueda-be-refresh.js
+
+      - name: Refresh búsqueda BE data (all traffic)
+        continue-on-error: true
+        run: node busqueda-be-refresh.js --all
+
+      - name: Refresh atribución data
+        continue-on-error: true
+        run: node atribucion-refresh.js
+
+      - name: Refresh users by channel data
+        continue-on-error: true
+        run: node users-by-channel-refresh.js
+
+      - name: Refresh IA traffic data
+        continue-on-error: true
+        run: node ia-refresh.js
+
       - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
@@ -64,6 +92,6 @@ jobs:
           git stash
           git pull --rebase origin main
           git stash pop || true
-          git add ga4-data.json meta-data.json data.json campaigns-data.json gads-data.json tiktok-data.json meta-ads-data.json tiktok-ads-data.json google-adgroups-data.json
+          git add ga4-data.json meta-data.json data.json campaigns-data.json gads-data.json tiktok-data.json meta-ads-data.json tiktok-ads-data.json google-adgroups-data.json gsc-data.json funnel-data.json busqueda-be-data.json busqueda-be-data-all.json atribucion-data.json users-by-channel.json ia-data.json
           git diff --staged --quiet || git commit -m "chore: refresh dashboard data $(date -u +%Y-%m-%d)"
           git push
