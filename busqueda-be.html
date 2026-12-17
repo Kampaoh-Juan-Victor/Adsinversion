@@ -601,46 +601,73 @@ fetch('busqueda-be-data-3m.json' + _cb).then(function(r){ return r.json(); }).ca
       weightedN+=r.count;
     });
 
-    // ── Comparativa vs período anterior ───────────────────────────────────
+    // ── Comparativa: período anterior externo, o primera mitad del período si no hay datos ──
     var prev=prevPeriodRange(from,to);
     var prevAllRows=aggregate(prev.from,prev.to);
     var prevRows=applyFilters(prevAllRows, destFilter, mascolaActive, proximasActive, null, typeFilter, checkinFrom, checkinTo);
     var prevCount=0, prevMascota=0; var prevDests=new Set();
     prevRows.forEach(function(r){ prevCount+=r.count; if(r.fpa===1)prevMascota+=r.count; prevDests.add(r.label); });
 
+    // Si el período anterior tiene 0 datos (muy probablemente fuera del rango del archivo),
+    // comparamos la segunda mitad del período actual vs la primera mitad
+    var compLabel='vs per. anterior';
+    if(prevCount===0 && totCount>0) {
+      var days=Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000);
+      var mid=addDays(from, Math.floor(days/2));
+      var half1AllRows=aggregate(from, addDays(mid,-1));
+      var half2AllRows=aggregate(mid, to);
+      var half1=applyFilters(half1AllRows, destFilter, mascolaActive, proximasActive, null, typeFilter, checkinFrom, checkinTo);
+      var half2=applyFilters(half2AllRows, destFilter, mascolaActive, proximasActive, null, typeFilter, checkinFrom, checkinTo);
+      var h1Count=0,h1Mascota=0; var h1Dests=new Set();
+      var h2Count=0,h2Mascota=0; var h2Dests=new Set();
+      half1.forEach(function(r){h1Count+=r.count;if(r.fpa===1)h1Mascota+=r.count;h1Dests.add(r.label);});
+      half2.forEach(function(r){h2Count+=r.count;if(r.fpa===1)h2Mascota+=r.count;h2Dests.add(r.label);});
+      prevCount=h1Count; prevMascota=h1Mascota; prevDests=h1Dests;
+      var totCount2=h2Count; var totMascota2=h2Mascota; var destSet2=h2Dests;
+      // Reemplazar los valores actuales por la segunda mitad para el delta
+      compLabel='2ª mitad vs 1ª mitad';
+      var _totCount=totCount2, _totMascota=totMascota2, _destSet=destSet2;
+      var _rows=half2;
+    } else {
+      var _totCount=totCount, _totMascota=totMascota, _destSet=destSet, _rows=rows;
+    }
+
     function deltaHtml(curr, prev) {
-      if(!prev) return '';
+      if(!prev && !curr) return '';
+      if(!prev) return '<span class="kpi-delta"><span class="d-pill up big">▲ nueva demanda</span></span>';
       var diff=curr-prev;
       var pctD=Math.round(diff/prev*100);
       if(pctD===0) return '<span class="kpi-delta"><span class="d-pill flat">— sin cambio</span></span>';
       var sign=diff>0?'▲ +':'▼ ';
       var cls=diff>0?'up':'down';
       var big=Math.abs(pctD)>=20?' big':'';
-      return '<span class="kpi-delta"><span class="d-pill '+cls+big+'">'+sign+pctD+'%</span> vs per. anterior</span>';
+      return '<span class="kpi-delta"><span class="d-pill '+cls+big+'">'+sign+pctD+'%</span> <span style="color:var(--muted);font-size:10px">'+compLabel+'</span></span>';
     }
     function deltaHtmlPct(curr, prev) {
       var c=parseFloat(curr), p=parseFloat(prev);
-      if(isNaN(c)||isNaN(p)||!p) return '';
+      if(isNaN(c)||isNaN(p)) return '';
+      if(!p && !c) return '';
+      if(!p) return '<span class="kpi-delta"><span class="d-pill up">▲ nueva</span></span>';
       var diffN=parseFloat((c-p).toFixed(1));
       if(diffN===0) return '<span class="kpi-delta"><span class="d-pill flat">— sin cambio</span></span>';
       var cls=c>p?'up':'down';
       var sign=c>p?'▲ +':'▼ ';
       var big=Math.abs(diffN)>=5?' big':'';
-      return '<span class="kpi-delta"><span class="d-pill '+cls+big+'">'+sign+Math.abs(diffN)+' pp</span> vs per. anterior</span>';
+      return '<span class="kpi-delta"><span class="d-pill '+cls+big+'">'+sign+Math.abs(diffN)+' pp</span> <span style="color:var(--muted);font-size:10px">'+compLabel+'</span></span>';
     }
 
     // KPIs
     document.getElementById('kpi-total').textContent=n(totCount);
     document.getElementById('kpi-total-sub').textContent=fmtDate(from)+' – '+fmtDate(to);
-    document.getElementById('kpi-total-delta').innerHTML=deltaHtml(totCount, prevCount);
+    document.getElementById('kpi-total-delta').innerHTML=deltaHtml(_totCount, prevCount);
     document.getElementById('kpi-combos').textContent=n(rows.length);
-    document.getElementById('kpi-combos-delta').innerHTML=deltaHtml(rows.length, prevRows.length);
+    document.getElementById('kpi-combos-delta').innerHTML=deltaHtml(_rows.length, prevRows.length);
     document.getElementById('kpi-destinos').textContent=n(destSet.size);
     document.getElementById('kpi-destinos-sub').textContent='destinos distintos';
-    document.getElementById('kpi-destinos-delta').innerHTML=deltaHtml(destSet.size, prevDests.size);
+    document.getElementById('kpi-destinos-delta').innerHTML=deltaHtml(_destSet.size, prevDests.size);
     document.getElementById('kpi-mascota').textContent=pct(totMascota,totCount);
     document.getElementById('kpi-mascota-sub').textContent=n(totMascota)+' búsquedas con mascota';
-    document.getElementById('kpi-mascota-delta').innerHTML=deltaHtmlPct(pct(totMascota,totCount), pct(prevMascota,prevCount));
+    document.getElementById('kpi-mascota-delta').innerHTML=deltaHtmlPct(pct(_totMascota,_totCount), pct(prevMascota,prevCount));
 
     // Filter count
     document.getElementById('filter-count').textContent=
