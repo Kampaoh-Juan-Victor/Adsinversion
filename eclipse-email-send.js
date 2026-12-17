@@ -51,7 +51,7 @@ async function sendEclipseEmail() {
     port: 587,
     secure: false,
     auth: {
-      user: 'hola@kampaoh.com',
+      user: 'victorarias@kampaoh.com',
       pass: process.env.GMAIL_APP_PASSWORD,
     },
   });
