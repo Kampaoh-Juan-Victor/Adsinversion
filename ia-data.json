@@ -5,7 +5,7 @@
         "sessions": 795,
         "users": 643,
         "purchases": 10,
-        "revenue": 2479.68
+        "revenue": 2479.6800000000003
       },
       "202605": {
         "sessions": 1699,
@@ -35,7 +35,7 @@
         "sessions": 1213,
         "users": 968,
         "purchases": 25,
-        "revenue": 2831.77
+        "revenue": 2831.7699999999995
       }
     },
     "gemini.google.com": {
@@ -152,7 +152,7 @@
       "sessions": 831,
       "users": 668,
       "purchases": 11,
-      "revenue": 2544.2799999999997
+      "revenue": 2544.28
     },
     "202605": {
       "sessions": 1732,
@@ -182,7 +182,7 @@
       "sessions": 1231,
       "users": 980,
       "purchases": 25,
-      "revenue": 2831.77
+      "revenue": 2831.7699999999995
     }
   },
   "totals": {
@@ -191,5 +191,5 @@
     "purchases": 225,
     "revenue": 52576.25000000001
   },
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }
