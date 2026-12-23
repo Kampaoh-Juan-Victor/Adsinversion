@@ -17,13 +17,13 @@
         "sessions": 1907,
         "users": 1570,
         "purchases": 35,
-        "revenue": 8843.119999999999
+        "revenue": 8843.12
       },
       "202607": {
         "sessions": 3165,
         "users": 2572,
         "purchases": 67,
-        "revenue": 18949.980000000003
+        "revenue": 18949.98
       },
       "202608": {
         "sessions": 3667,
@@ -164,13 +164,13 @@
       "sessions": 1932,
       "users": 1589,
       "purchases": 36,
-      "revenue": 9044.179999999998
+      "revenue": 9044.18
     },
     "202607": {
       "sessions": 3220,
       "users": 2614,
       "purchases": 70,
-      "revenue": 20367.870000000003
+      "revenue": 20367.87
     },
     "202608": {
       "sessions": 3710,
