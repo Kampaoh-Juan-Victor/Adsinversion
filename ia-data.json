@@ -17,7 +17,7 @@
         "sessions": 1907,
         "users": 1570,
         "purchases": 35,
-        "revenue": 8843.12
+        "revenue": 8843.119999999999
       },
       "202607": {
         "sessions": 3165,
@@ -29,7 +29,7 @@
         "sessions": 3667,
         "users": 2921,
         "purchases": 55,
-        "revenue": 11303.880000000001
+        "revenue": 11303.879999999997
       },
       "202609": {
         "sessions": 1213,
@@ -164,7 +164,7 @@
       "sessions": 1932,
       "users": 1589,
       "purchases": 36,
-      "revenue": 9044.18
+      "revenue": 9044.179999999998
     },
     "202607": {
       "sessions": 3220,
@@ -176,7 +176,7 @@
       "sessions": 3710,
       "users": 2955,
       "purchases": 56,
-      "revenue": 11483.880000000001
+      "revenue": 11483.879999999997
     },
     "202609": {
       "sessions": 1231,
@@ -189,7 +189,7 @@
     "sessions": 12656,
     "users": 10166,
     "purchases": 225,
-    "revenue": 52576.25000000001
+    "revenue": 52576.25
   },
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
 }
